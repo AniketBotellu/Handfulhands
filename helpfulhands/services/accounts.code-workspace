@@ -1,0 +1,19 @@
+{
+	"folders": [
+		{
+			"path": "../accounts"
+		},
+		{
+			"path": "../bookings"
+		},
+		{
+			"path": "../helpfulhands"
+		},
+		{
+			"path": "../reviews"
+		},
+		{
+			"path": "."
+		}
+	]
+}

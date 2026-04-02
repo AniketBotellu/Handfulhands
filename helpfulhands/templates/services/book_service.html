@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Confirm Booking</title>
+
+  <style>
+    body{
+      margin:0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background:#f6f7fb;
+      color:#111827;
+    }
+    .container{ max-width: 900px; margin: 0 auto; padding: 28px 18px; }
+    .title{ font-size: 28px; font-weight: 900; margin: 0 0 14px; }
+    .card{
+      background:#fff;
+      border:1px solid #e5e7eb;
+      border-radius:14px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+      padding:18px;
+      max-width: 520px;
+    }
+    .row{ margin: 10px 0; font-size: 16px; }
+    .label{ color:#6b7280; font-weight:700; display:inline-block; width: 110px; }
+    .price{ color: #16a34a; font-weight: 900; }
+    .actions{ display:flex; gap:10px; margin-top: 16px; flex-wrap: wrap; }
+    .btn{
+      display:inline-block;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid #e5e7eb;
+      background:#fff;
+      font-weight: 800;
+      cursor:pointer;
+      text-decoration:none;
+      color:#111827;
+    }
+    .btn.primary{
+      background:#0b5cff;
+      border-color: transparent;
+      color:#fff;
+    }
+    .btn.primary:hover{ filter: brightness(0.95); }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <h1 class="title">Confirm Booking</h1>
+
+    <div class="card">
+      <div class="row"><span class="label">Service:</span> {{ provider.service.name }}</div>
+      <div class="row"><span class="label">Provider:</span> {{ provider.user.username }}</div>
+      <div class="row"><span class="label">Experience:</span> {{ provider.experience }} years</div>
+      <div class="row"><span class="label">Price:</span> <span class="price">₹{{ provider.price }}</span></div>
+
+      <div class="actions">
+        <form method="post">
+          {% csrf_token %}
+          <button class="btn primary" type="submit">Confirm Booking</button>
+        </form>
+
+        <a class="btn" href="/">← Back</a>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
